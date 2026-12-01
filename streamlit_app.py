@@ -43,12 +43,27 @@ with st.form("cadastro"):
     # para agendar step = tempo em segundos
     corPerfil = st.color_picker("selecione a cor")
     btnFormCadastro = st.form_submit_button("Cadastrar")
-
-st.write("Nome: ",nome)
-st.write("Idade: ", idade)
-st.write("Nasc: ", nasc)
-st.write("Hora ", horaAtual)
-
+    # segurança na entrada do form
+    if btnFormCadastro:
+        if not nome:
+            st.error("Preencha o campo nome")
+        elif len(nome) < 3:
+            st.error("Nome deve ter no mínimo 3 caracteres")    
+        elif not idade:
+            st.error("Preencha o campo idade")
+        elif not nasc:
+            st.error("Preencha o campo data de nascimento")
+        elif not horaAtual:
+            st.error("Preencha o campo hora")
+        elif not corPerfil:
+            st.error("Preencha o campo cor")
+        else: 
+            st.write("Nome: ",nome)
+            st.write("Idade: ", idade)
+            st.write("Nasc: ", nasc)
+            st.write("Hora ", horaAtual)  
+            st.success("Cadastro realizado com sucesso!") 
+    
 html_code = """
     <h1 style = 'color: {};'>Essa é a sua cor</h1>
 
