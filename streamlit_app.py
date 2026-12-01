@@ -70,5 +70,4 @@ html_code = """
 """.format(corPerfil)
 st.markdown(html_code, unsafe_allow_html=True)
 
-# enviar formulario para banco????
-# fazer validação
+
